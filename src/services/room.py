@@ -12,7 +12,7 @@ class RoomService:
         self.session = session
 
     async def get_all(self) -> Sequence[Room]:
-        rooms = await self.session.execute(select(Room).where(Room.is_active == True))
+        rooms = await self.session.execute(select(Room).where(Room.is_active.is_(True)))
         return rooms.scalars().all()
 
     async def create(self, room_in: RoomCreate) -> Room:

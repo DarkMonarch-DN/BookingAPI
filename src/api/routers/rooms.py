@@ -6,7 +6,7 @@ from src.schemas.room import RoomCreate, RoomRead
 router = APIRouter()
 
 
-@router.post("/rooms", response_model=RoomRead)
+@router.post("/rooms", response_model=RoomRead, status_code=201)
 async def create_room(room_in: RoomCreate, room_service: RoomServiceDep):
     room = await room_service.create(room_in)
     return room

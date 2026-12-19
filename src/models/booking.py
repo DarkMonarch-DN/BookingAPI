@@ -17,19 +17,19 @@ class BookingStatus(str, Enum):
 
 
 class Booking(Base):
-    __tablename__ = "booking"
+    __tablename__ = "bookings"
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    start_time: Mapped[datetime]
+    start_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    end_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
-    end_time: Mapped[datetime]
-    status: Mapped[BookingStatus]
+    status: Mapped[BookingStatus] = mapped_column(default=BookingStatus.active)
 
     room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id", ondelete="CASCADE"))
     room: Mapped["Room"] = relationship(back_populates="bookings")
 
-    user_email: Mapped[str] = mapped_column(unique=True)
+    user_email: Mapped[str]
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()

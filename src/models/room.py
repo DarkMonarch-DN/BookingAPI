@@ -16,8 +16,8 @@ class Room(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str]
     capacity: Mapped[int]
-    description: Mapped[str]
-    is_active: Mapped[bool] = mapped_column(default=False)
+    description: Mapped[str | None]
+    is_active: Mapped[bool] = mapped_column(default=True)
 
     bookings: Mapped[list["Booking"]] = relationship(back_populates="room")
 
