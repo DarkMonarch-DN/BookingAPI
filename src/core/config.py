@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     db_name: str = "booking"
     # db_test_name: str = "test_booking"
 
+    min_booking_time_minutes: int = 30
+
     @property
     def DB_URL(self):
         return f"postgresql+asyncpg://{self.db_user}:{self.db_pass}@{self.db_host}:{self.db_port}/{self.db_name}"
