@@ -18,7 +18,6 @@ class BookingService:
             booking_in.start_time.astimezone(UTC),
             booking_in.end_time.astimezone(UTC),
         )
-        print(start_time, end_time)
 
         room_existing = await self.session.execute(
             select(Room).where(
@@ -43,7 +42,7 @@ class BookingService:
             )
         )
 
-        result = another_bookings.scalars().all()
+        result = another_bookings.scalars().first()
 
         if result:
             raise HTTPException(status_code=409, detail="Room is blocked on this time")
@@ -62,8 +61,10 @@ class BookingService:
         if not room_exists:
             raise HTTPException(status_code=404, detail="Room not found")
 
-        day_start = datetime.combine(target_date, time.min)
-        day_end = datetime.combine(target_date + timedelta(days=1), time.min)
+        day_start = datetime.combine(target_date, time.min, tzinfo=UTC)
+        day_end = datetime.combine(
+            target_date + timedelta(days=1), time.min, tzinfo=UTC
+        )
 
         bookings = await self.session.execute(
             select(Booking)
@@ -87,6 +88,9 @@ class BookingService:
 
         if not booking:
             raise HTTPException(status_code=404)
+
+        if booking.status == BookingStatus.cancelled:
+            raise HTTPException(status_code=400, detail="Booking is already cancelled")
 
         booking.status = BookingStatus.cancelled
 

@@ -1,7 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from typing import Self
 
-from pydantic import BaseModel, EmailStr, model_validator
+from pydantic import AwareDatetime, BaseModel, EmailStr, model_validator
 
 from src.core.config import settings
 from src.models.booking import BookingStatus
@@ -11,8 +11,8 @@ class BookingCreate(BaseModel):
     room_id: int
     user_email: EmailStr
 
-    start_time: datetime
-    end_time: datetime
+    start_time: AwareDatetime
+    end_time: AwareDatetime
 
     @model_validator(mode="after")
     def time_validate(self) -> Self:

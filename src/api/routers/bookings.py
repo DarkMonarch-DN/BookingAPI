@@ -25,6 +25,6 @@ async def get_by_room(
     return bookings
 
 
-@router.patch("/bookings{booking_id}/cancel", response_model=None)
+@router.patch("/bookings/{booking_id}/cancel", response_model=None, status_code=204)
 async def cancel_booking(booking_id: int, booking_service: BookingServiceDep):
     return await booking_service.cancel_booking(booking_id)
